@@ -4,8 +4,10 @@
 ASGI streaming response. It does not add a web framework or a second ASGI server. It supports
 Python 3.11 through 3.14 and is alpha.
 
+From the Orbit workspace root, install Core and Realtime with:
+
 ```bash
-python -m pip install orbit-realtime
+python -m pip install -e ./orbit-core -e ./orbit-realtime
 ```
 
 ## Server-Sent Events
