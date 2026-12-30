@@ -4,11 +4,8 @@
 ASGI streaming response. It does not add a web framework or a second ASGI server. It supports
 Python 3.11 through 3.14 and is alpha.
 
-From the Orbit workspace root, install Core and Realtime with:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-realtime
-```
+Install this package from your configured Python package source and add it to an Orbit Core
+application's dependencies.
 
 ## Server-Sent Events
 
@@ -39,10 +36,11 @@ Event payloads are UTF-8 text with a 64 KiB encoded-frame limit. Newlines are re
 separate `data:` fields; optional event type, ID, and bounded reconnect delay follow the HTML
 standard event-stream format. Omit optional fields with `None`; an explicit empty event name emits
 `event:` and selects the default type, while an explicit empty ID emits `id:` to reset browser
-reconnect state. Go and Rust implementations preserve the same distinction. Event payloads and IDs are excluded from representations. The response
-sets the `text/event-stream` media type, disables cache reuse, and closes the upstream iterator when
-the stream ends, fails, is cancelled, or the client disconnects. Use `encode_comment()` for explicit
-heartbeat frames when the source needs to keep an idle connection open.
+reconnect state. Go and Rust implementations preserve the same distinction. Event payloads and IDs
+are excluded from representations. The response sets the `text/event-stream` media type, disables
+cache reuse and common proxy buffering, and closes the upstream iterator when the stream ends, fails,
+is cancelled, or the client disconnects. Use `encode_comment()` for explicit heartbeat frames when
+the source needs to keep an idle connection open.
 
 Authentication, authorization, replay storage, event retention, heartbeats, reconnect policy, and
 per-client fanout remain application responsibilities. Use per-user authorization and bound any
