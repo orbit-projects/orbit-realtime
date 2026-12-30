@@ -175,7 +175,8 @@ def sse_response(events: AsyncIterator[SSEEvent], *, status: int = 200) -> Respo
         status=status,
         headers={
             "content-type": "text/event-stream; charset=utf-8",
-            "cache-control": "no-cache",
+            "cache-control": "no-cache, no-transform",
+            "x-accel-buffering": "no",
             "x-content-type-options": "nosniff",
         },
         stream=SSEStream(events),

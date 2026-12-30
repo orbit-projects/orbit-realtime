@@ -22,8 +22,9 @@ subscription open for a long time, so define per-user and global connection limi
 SSE requires intermediaries to pass bytes through incrementally. Configure the chosen reverse
 proxy, ingress, CDN, and load balancer to avoid response buffering, allow the expected idle
 duration, and close disconnected clients. Header behavior and configuration directives are
-provider-specific and are not added by this library beyond the response's content type, no-cache,
-and `nosniff` headers.
+provider-specific. The response sets `Cache-Control: no-cache, no-transform` and
+`X-Accel-Buffering: no` as common streaming defaults, in addition to its content type and `nosniff`
+headers. Verify that the actual proxy honors the requested behavior.
 
 An idle stream may be closed by network infrastructure. Use `encode_comment()` for application-owned
 heartbeats at a suitable interval, and coordinate it with proxy idle timeouts. This package does

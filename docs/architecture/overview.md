@@ -29,10 +29,9 @@ NUL in IDs are rejected to prevent frame injection. Event data is limited to a 6
 frame; event names and IDs have smaller bounds. `encode_comment` emits a separately bounded comment
 frame, suitable for an explicit heartbeat.
 
-The response sets `text/event-stream; charset=utf-8`, `Cache-Control: no-cache`, and
-`X-Content-Type-Options: nosniff`. It does not set proxy-specific buffering controls because those
-vary by ingress. Applications must configure reverse proxies and load balancers to preserve
-streaming and suitable idle timeouts.
+The response sets `text/event-stream; charset=utf-8`, `Cache-Control: no-cache, no-transform`,
+`X-Accel-Buffering: no`, and `X-Content-Type-Options: nosniff`. Applications must still configure
+reverse proxies and load balancers to preserve streaming and suitable idle timeouts.
 
 ## Backpressure and cleanup
 
@@ -58,10 +57,3 @@ This package does not persist events, replay `Last-Event-ID`, manage retention, 
 heartbeats, bound the number of clients, or provide fanout. Add explicit application controls for
 connection quotas, source subscription limits, heartbeat intervals, reconnect behavior, and
 per-client authorization as appropriate.
-
-## Source layout and status
-
-- `src/orbit_realtime/sse.py`: validated SSE values, encoder, iterator lifecycle, and Core response.
-- `src/orbit_realtime/__init__.py`: public imports.
-
-The Python package is in alpha and declares Python `>=3.11,<3.15` with `orbit-core>=0.1.0a1,<0.2`.

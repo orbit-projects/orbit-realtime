@@ -85,7 +85,8 @@ async def test_response_streams_on_demand_and_has_safe_sse_headers() -> None:
     response = sse_response(events())
     assert isinstance(response, Response)
     assert response.headers.get("content-type") == "text/event-stream; charset=utf-8"
-    assert response.headers.get("cache-control") == "no-cache"
+    assert response.headers.get("cache-control") == "no-cache, no-transform"
+    assert response.headers.get("x-accel-buffering") == "no"
     assert response.headers.get("x-content-type-options") == "nosniff"
     assert response.headers.get("content-length") is None
     assert isinstance(response.stream, SSEStream)
